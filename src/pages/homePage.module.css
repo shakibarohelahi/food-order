@@ -1,0 +1,47 @@
+.days {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.day {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.day.selected {
+  background-color: pink;
+  color: white;
+}
+
+.day.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.foods {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.food {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.food.selected {
+  background-color: #4caf50;
+  color: white;
+}

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import api from "../services/api.js";
+// import api from "../services/api.js";
 import classes from "../pages/homePage.module.css";
 
 export default function Categories({ selectedDay }) {

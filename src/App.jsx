@@ -1,13 +1,10 @@
 import { useEffect, useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
 
 import { Routes, Route } from "react-router-dom";
-import LoginPage from "./pages/loginPage";
-import HomePage from "./pages/homePage";
-// import PrivateRoute from "./routes/PrivateRoute";
-
+import Login from "./pages/login";
+import Home from "./pages/home";
+import OrdersList from "./pages/order";
 function App() {
   const [count, setCount] = useState(0);
 
@@ -16,7 +13,7 @@ function App() {
   }, []);
 
   const getData = async () => {
-    const url = "http://localhost:3000/api/users";
+    const url = "http://localhost:3000/api/categories";
     try {
       const response = await fetch(url);
       if (!response.ok) {
@@ -24,7 +21,7 @@ function App() {
       }
 
       const result = await response.json();
-      console.log(result);
+      console.log(result.data);
     } catch (error) {
       console.error(error.message);
     }
@@ -33,8 +30,9 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<LoginPage />} />
-        <Route path="/login" element={<HomePage />} />
+        <Route path="" element={<Login />} />
+        <Route path="home" element={<Home />} />
+        <Route path="order" element={<OrdersList />} />
       </Routes>
       {/* <div>
         <a href="https://vite.dev" target="_blank">

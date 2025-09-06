@@ -1,72 +1,64 @@
 import { UserOperations } from "../config/db.js";
+import { sendSuccess, sendError } from "../utils/response.js";
 
-// Get all users
 export const getUsers = async (req, res) => {
   try {
     const users = await UserOperations.getAll();
-    res.json(users);
+    return sendSuccess(res, users, "لیست کاربران با موفقیت دریافت شد");
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    return sendError(res, `خطا در دریافت کاربران: ${error.message}`, 500);
   }
 };
 
-// Get user by ID
 export const getUserById = async (req, res) => {
   try {
     const user = await UserOperations.getById(req.params.id);
-    res.json(user);
-  } catch (error) {
-    if (error.message === "User not found") {
-      return res.status(404).json({ error: "User not found" });
+    if (!user) {
+      return sendError(res, "کاربری با این شناسه پیدا نشد", 404);
     }
-    res.status(500).json({ error: error.message });
+    return sendSuccess(res, user, "کاربر با موفقیت دریافت شد");
+  } catch (error) {
+    return sendError(res, `خطا در دریافت کاربر: ${error.message}`, 500);
   }
 };
 
-// Create a new user
 export const createUser = async (req, res) => {
   const { username, password } = req.body;
   if (!username || !password) {
-    return res
-      .status(400)
-      .json({ error: "Username and password are required" });
+    return sendError(res, "نام کاربری و رمز عبور الزامی است", 400);
   }
-
   try {
     const user = await UserOperations.create(username, password);
-    res.status(201).json(user);
+    return sendSuccess(res, user, "کاربر جدید با موفقیت ایجاد شد");
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    return sendError(res, `خطا در ایجاد کاربر: ${error.message}`, 500);
   }
 };
 
-// Update a user (only password)
 export const updateUser = async (req, res) => {
   const { password } = req.body;
   if (!password) {
-    return res.status(400).json({ error: "Password is required" });
+    return sendError(res, "رمز عبور الزامی است", 400);
   }
-
   try {
     const user = await UserOperations.update(req.params.id, password);
-    res.json(user);
-  } catch (error) {
-    if (error.message === "User not found") {
-      return res.status(404).json({ error: "User not found" });
+    if (!user) {
+      return sendError(res, "کاربری با این شناسه پیدا نشد", 404);
     }
-    res.status(500).json({ error: error.message });
+    return sendSuccess(res, user, "رمز عبور کاربر با موفقیت بروزرسانی شد");
+  } catch (error) {
+    return sendError(res, `خطا در بروزرسانی کاربر: ${error.message}`, 500);
   }
 };
 
-// Delete a user
 export const deleteUser = async (req, res) => {
   try {
     const result = await UserOperations.delete(req.params.id);
-    res.json(result);
-  } catch (error) {
-    if (error.message === "User not found") {
-      return res.status(404).json({ error: "User not found" });
+    if (!result) {
+      return sendError(res, "کاربری با این شناسه پیدا نشد", 404);
     }
-    res.status(500).json({ error: error.message });
+    return sendSuccess(res, result, "کاربر با موفقیت حذف شد");
+  } catch (error) {
+    return sendError(res, `خطا در حذف کاربر: ${error.message}`, 500);
   }
 };

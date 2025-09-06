@@ -1,63 +1,64 @@
 import { FoodOperations } from "../config/db.js";
+import { sendSuccess, sendError } from "../utils/response.js";
 
 export const getFoods = async (req, res) => {
   try {
     const foods = await FoodOperations.getAll();
-    res.json(foods);
+    return sendSuccess(res, foods, "لیست غذاها با موفقیت دریافت شد");
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    return sendError(res, `خطا در دریافت غذاها: ${error.message}`, 500);
   }
 };
 
 export const getFoodById = async (req, res) => {
   try {
     const food = await FoodOperations.getById(req.params.id);
-    res.json(food);
-  } catch (error) {
-    if (error.message === "Food not found") {
-      return res.status(404).json({ error: "Food not found" });
+    if (!food) {
+      return sendError(res, "غذا با این شناسه پیدا نشد", 404);
     }
-    res.status(500).json({ error: error.message });
+    return sendSuccess(res, food, "غذا با موفقیت دریافت شد");
+  } catch (error) {
+    return sendError(res, `خطا در دریافت غذا: ${error.message}`, 500);
   }
 };
 
 export const createFood = async (req, res) => {
   const { name, categoryId } = req.body;
   if (!name || !categoryId) {
-    return res.status(400).json({ error: "Name and categoryId are required" });
+    return sendError(res, "نام غذا و شناسه دسته الزامی است", 400);
   }
   try {
     const food = await FoodOperations.create(name, categoryId);
-    res.status(201).json(food);
+    return sendSuccess(res, food, "غذای جدید با موفقیت ایجاد شد");
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    return sendError(res, `خطا در ایجاد غذا: ${error.message}`, 500);
   }
 };
 
 export const updateFood = async (req, res) => {
   const { name, categoryId } = req.body;
   if (!name || !categoryId) {
-    return res.status(400).json({ error: "Name and categoryId are required" });
+    return sendError(res, "نام غذا و شناسه دسته الزامی است", 400);
   }
   try {
     const food = await FoodOperations.update(req.params.id, name, categoryId);
-    res.json(food);
-  } catch (error) {
-    if (error.message === "Food not found") {
-      return res.status(404).json({ error: "Food not found" });
+    if (!food) {
+      return sendError(res, "غذا با این شناسه پیدا نشد", 404);
     }
-    res.status(500).json({ error: error.message });
+    return sendSuccess(res, food, "غذا با موفقیت بروزرسانی شد");
+  } catch (error) {
+    return sendError(res, `خطا در بروزرسانی غذا: ${error.message}`, 500);
   }
 };
 
 export const deleteFood = async (req, res) => {
   try {
     const result = await FoodOperations.delete(req.params.id);
-    res.json(result);
-  } catch (error) {
-    if (error.message === "Food not found") {
-      return res.status(404).json({ error: "Food not found" });
+    if (!result) {
+      return sendError(res, "غذا با این شناسه پیدا نشد", 404);
     }
-    res.status(500).json({ error: error.message });
+    return sendSuccess(res, result, "غذا با موفقیت حذف شد");
+  } catch (error) {
+    return sendError(res, `خطا در حذف غذا: ${error.message}`, 500);
   }
 };

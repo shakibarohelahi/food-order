@@ -1,43 +1,44 @@
 import { CategoryOperations } from "../config/db.js";
+import { sendSuccess, sendError } from "../utils/response.js";
 
 export const getCategories = async (req, res) => {
   try {
     const categories = await CategoryOperations.getAll();
-    res.json(categories);
+    return sendSuccess(res, categories, "دسته‌ها با موفقیت دریافت شدند");
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    return sendError(res, `خطا در دریافت دسته‌ها: ${error.message}`, 500);
   }
 };
 
 export const getCategoryById = async (req, res) => {
   try {
     const category = await CategoryOperations.getById(req.params.id);
-    res.json(category);
-  } catch (error) {
-    if (error.message === "Category not found") {
-      return res.status(404).json({ error: "Category not found" });
+    if (!category) {
+      return sendError(res, "دسته‌ای با این شناسه پیدا نشد", 404);
     }
-    res.status(500).json({ error: error.message });
+    return sendSuccess(res, category, "دسته مورد نظر با موفقیت دریافت شد");
+  } catch (error) {
+    return sendError(res, `خطا در دریافت دسته: ${error.message}`, 500);
   }
 };
 
 export const createCategory = async (req, res) => {
   const { name, description } = req.body;
   if (!name) {
-    return res.status(400).json({ error: "Name is required" });
+    return sendError(res, "نام دسته الزامی است", 400);
   }
   try {
     const category = await CategoryOperations.create(name, description);
-    res.status(201).json(category);
+    return sendSuccess(res, category, "دسته جدید با موفقیت ایجاد شد");
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    return sendError(res, `خطا در ایجاد دسته: ${error.message}`, 500);
   }
 };
 
 export const updateCategory = async (req, res) => {
   const { name, description } = req.body;
   if (!name) {
-    return res.status(400).json({ error: "Name is required" });
+    return sendError(res, "نام دسته الزامی است", 400);
   }
   try {
     const category = await CategoryOperations.update(
@@ -45,23 +46,23 @@ export const updateCategory = async (req, res) => {
       name,
       description
     );
-    res.json(category);
-  } catch (error) {
-    if (error.message === "Category not found") {
-      return res.status(404).json({ error: "Category not found" });
+    if (!category) {
+      return sendError(res, "دسته‌ای با این شناسه پیدا نشد", 404);
     }
-    res.status(500).json({ error: error.message });
+    return sendSuccess(res, category, "دسته با موفقیت بروزرسانی شد");
+  } catch (error) {
+    return sendError(res, `خطا در بروزرسانی دسته: ${error.message}`, 500);
   }
 };
 
 export const deleteCategory = async (req, res) => {
   try {
     const result = await CategoryOperations.delete(req.params.id);
-    res.json(result);
-  } catch (error) {
-    if (error.message === "Category not found") {
-      return res.status(404).json({ error: "Category not found" });
+    if (!result) {
+      return sendError(res, "دسته‌ای با این شناسه پیدا نشد", 404);
     }
-    res.status(500).json({ error: error.message });
+    return sendSuccess(res, result, "دسته با موفقیت حذف شد");
+  } catch (error) {
+    return sendError(res, `خطا در حذف دسته: ${error.message}`, 500);
   }
 };

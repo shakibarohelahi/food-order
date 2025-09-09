@@ -3,7 +3,15 @@ import { sendSuccess, sendError } from "../utils/response.js";
 
 export const getFoods = async (req, res) => {
   try {
-    const foods = await FoodOperations.getAll();
+    const { categoryId } = req.query; // ← اضافه کردن query param اختیاری
+    let foods;
+    if (categoryId) {
+      // اگر categoryId ارسال شده بود، فقط غذاهای آن دسته را برگردان
+      foods = await FoodOperations.getByCategory(categoryId);
+    } else {
+      // اگر categoryId ارسال نشده بود، همه غذاها را برگردان
+      foods = await FoodOperations.getAll();
+    }
     return sendSuccess(res, foods, "لیست غذاها با موفقیت دریافت شد");
   } catch (error) {
     return sendError(res, `خطا در دریافت غذاها: ${error.message}`, 500);

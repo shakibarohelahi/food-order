@@ -50,6 +50,13 @@ const defineFood = (sequelize, Category) => {
         throw new Error(`Error fetching food: ${error.message}`);
       }
     },
+    getByCategory: async (categoryId) => {
+      try {
+        return await Food.findAll({ where: { categoryId } });
+      } catch (error) {
+        throw new Error(`Error fetching foods by category: ${error.message}`);
+      }
+    },
     create: async (name, categoryId) => {
       try {
         const food = await Food.create({ name, categoryId });

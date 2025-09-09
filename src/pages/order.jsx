@@ -8,23 +8,8 @@ export default function OrdersList() {
     { day: "دوشنبه", date: "3/7/1404", food: "قیمه" },
     { day: "سه‌شنبه", date: "4/7/1404", food: "میرزا قاسمی" },
     { day: "چهارشنبه", date: "5/7/1404", food: "کشک بادمجان" },
-    { day: "شنبه", date: "8/7/1404", food: "جوجه‌کباب" },
-    { day: "یکشنبه", date: "9/7/1404", food: "فسنجان" },
-    { day: "دوشنبه", date: "10/7/1404", food: "عدس‌پلو" },
-    { day: "سه‌شنبه", date: "11/7/1404", food: "باقالی‌پلو با مرغ" },
-    { day: "چهارشنبه", date: "12/7/1404", food: "کتلت" },
-    { day: "شنبه", date: "15/7/1404", food: "خوراک مرغ" },
-    { day: "یکشنبه", date: "16/7/1404", food: "کوکو سبزی" },
-    { day: "دوشنبه", date: "17/7/1404", food: "خورش کرفس" },
-    { day: "سه‌شنبه", date: "18/7/1404", food: "کوفته تبریزی" },
-    { day: "چهارشنبه", date: "19/7/1404", food: "ماکارونی" },
-    { day: "شنبه", date: "22/7/1404", food: "مرغ شکم‌پر" },
-    { day: "یکشنبه", date: "23/7/1404", food: "قلیه‌ماهی" },
-    { day: "دوشنبه", date: "24/7/1404", food: "خوراک لوبیا" },
-    { day: "سه‌شنبه", date: "25/7/1404", food: "حلیم" },
-    { day: "چهارشنبه", date: "26/7/1404", food: "لازانیا" },
-    { day: "شنبه", date: "29/7/1404", food: "استانبولی‌پلو" },
-    { day: "یکشنبه", date: "30/7/1404", food: "خوراک بادمجان" },
+
+ 
   ];
 
   return (
@@ -58,7 +43,7 @@ export default function OrdersList() {
  
     <div className="flex justify-center">
       <button
-        onClick={() => navigate("/home")}
+        onClick={() => navigate("/foodOrder")}
         className="btn btn-primary"
       >
         منو غذا

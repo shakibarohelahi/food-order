@@ -19,7 +19,7 @@ export default function DaysSelector({ selectedDay, setSelectedDay }) {
   const isSelectable = (dayNum) => {
     const dayDate = new Date();
     dayDate.setDate(today.getDate() + (dayNum - today.getDay()));
-    return dayDate <= threeDaysAgo || dayNum <= 4; // شنبه تا چهارشنبه قابل انتخاب
+    return dayDate <= threeDaysAgo || dayNum <= 4; 
   };
 
   return (

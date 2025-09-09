@@ -33,13 +33,13 @@ export default function Login() {
 
 
     if (valid) {
-      navigate("/home");
+      navigate("/foodOrder");
     }
   }
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 rtl">
       <img src={logo} alt="Food Logo" className="w-32 h-32 mb-6 rounded-full" />
-      <p className="text-2xl font-bold mb-6">خوش آمدید</p>
+      <p className="text-2xl font-bold mb-6">سامانه ثبت سفارش غذا</p>
 
       <form
         className="card w-96 bg-white shadow-xl p-6 space-y-4"

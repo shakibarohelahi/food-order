@@ -1,8 +1,9 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 export default function Footer() {
   const navigate = useNavigate();
+  const location = useLocation(); 
 
   return (
     <div className="fixed bottom-0 left-0 w-full flex justify-evenly border-t bg-base-100 py-2 z-50">
@@ -14,11 +15,13 @@ export default function Footer() {
       </button>
       <button
         onClick={() => navigate("/foodOrder")}
-        className="btn btn-ghost flex-1 md:flex-none md:w-40"
+        className={`btn btn-ghost flex-1 md:flex-none md:w-40 ${
+          location.pathname === "/foodOrder" ? "bg-base-200" : ""
+        }`}
       >
         منو غذا
       </button>
-      
     </div>
   );
 }
+

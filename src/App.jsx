@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import "./App.css";
+
 
 import { Routes, Route } from "react-router-dom";
-import Login from "./pages/login";
-import Home from "./pages/foodOrder";
-import OrdersList from "./pages/order";
+import Login from "./components/login";
+import  FoodMenu from "./components/food-menu";
+import OrdersList from "./components/order";
 function App() {
   const [count, setCount] = useState(0);
 
@@ -31,7 +31,7 @@ function App() {
     <>
       <Routes>
         <Route path="" element={<Login />} />
-        <Route path="foodOrder" element={<Home />} />
+        <Route path="food-menu" element={<FoodMenu />} />
         <Route path="order" element={<OrdersList />} />
       </Routes>
       {/* <div>

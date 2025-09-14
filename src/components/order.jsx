@@ -79,7 +79,7 @@ export default function OrdersList() {
         </div>
 
         <div className="flex justify-center">
-          <button onClick={() => navigate("/foodOrder")} className="btn btn-primary">
+          <button onClick={() => navigate("/food-menu")} className="btn btn-primary">
             منو غذا
           </button>
         </div>

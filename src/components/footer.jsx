@@ -14,9 +14,9 @@ export default function Footer() {
         لیست سفارشات
       </button>
       <button
-        onClick={() => navigate("/foodOrder")}
+        onClick={() => navigate("/food-menu")}
         className={`btn btn-ghost flex-1 md:flex-none md:w-40 ${
-          location.pathname === "/foodOrder" ? "bg-base-200" : ""
+          location.pathname === "/food-menu" ? "bg-base-200" : ""
         }`}
       >
         منو غذا

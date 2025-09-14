@@ -33,7 +33,7 @@ export default function Login() {
 
 
     if (valid) {
-      navigate("/foodOrder");
+      navigate("/food-menu");
     }
   }
   return (

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import MenuList from "./MenuList";
 import FoodList from "./FoodList";
 import Footer from "./Footer";
-import Header from "./Header";
+import Header from "./header";
 import { getWeekDays } from "../utils/general";
 
 export default function FoodMenu() {
@@ -18,26 +18,15 @@ export default function FoodMenu() {
   });
   const [pendingSelections, setPendingSelections] = useState({});
   const [confirmedSelections, setConfirmedSelections] = useState({});
-
-
-
+  const [isLoadingCategories, setIsLoadingCategories] = useState(false);
 
   useEffect(() => {
-    // شبیه‌سازی لود شدن
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
-
-
-
-  useEffect(() => {
+    setIsLoadingCategories(true);
     fetch("http://localhost:3000/api/categories")
       .then((res) => res.json())
       .then((data) => setMenus(data.data || []))
       .catch(() => setError("خطا در دریافت منوها"));
+    setIsLoadingCategories(false);
   }, []);
 
   useEffect(() => {
@@ -123,15 +112,7 @@ export default function FoodMenu() {
     if (!selectedIso) return;
     if (confirmedSelections[selectedIso]) return;
 
-    setPendingSelections((prev) => {
-      const next = { ...prev };
-      if (next[selectedIso] && next[selectedIso].id === item.id) {
-        delete next[selectedIso];
-      } else {
-        next[selectedIso] = { id: item.id, name: item.name };
-      }
-      return next;
-    });
+    setPendingSelections({ [selectedIso]: { id: item.id, name: item.name } });
   };
 
   return (
@@ -161,7 +142,9 @@ export default function FoodMenu() {
                       : "hover:bg-base-300/80"
                   }`}
               >
-                <span className="text-xs md:text-sm font-medium">{day.name}</span>
+                <span className="text-sm md:text-base font-medium">
+                  {day.name}
+                </span>
                 <span
                   className={`w-6 h-6 md:w-8 md:h-8 flex items-center justify-center mt-1 rounded-full text-xs md:text-sm font-semibold
                     ${
@@ -186,6 +169,7 @@ export default function FoodMenu() {
           {/* Menu List */}
           <MenuList
             menus={menus}
+            isLoadingCategories={isLoadingCategories}
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
           />
@@ -195,7 +179,9 @@ export default function FoodMenu() {
             foods={foods}
             loading={loading}
             selectedForDay={selectedIso ? pendingSelections[selectedIso] : null}
-            confirmedForDay={selectedIso ? confirmedSelections[selectedIso] : null}
+            confirmedForDay={
+              selectedIso ? confirmedSelections[selectedIso] : null
+            }
             onSelectItem={selectItem}
             selectedCategory={selectedCategory}
             menus={menus}
@@ -220,4 +206,3 @@ export default function FoodMenu() {
     </div>
   );
 }
-

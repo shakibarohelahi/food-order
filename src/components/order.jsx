@@ -1,46 +1,24 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getWeekDays } from "../utils/general";   // 🔹 همینو اضافه کن
 
 export default function OrdersList() {
   const navigate = useNavigate();
   const [confirmedSelections, setConfirmedSelections] = useState({});
 
-  const getWeekDays = () => {
-    const today = new Date();
-    const persianIndex = (today.getDay() + 1) % 7;
-    const startOfWeek = new Date(today);
-    startOfWeek.setDate(today.getDate() - persianIndex);
+  const weekDays = getWeekDays();   // 🔹 دیگه تابع جدا ننویس
 
-    const arr = [];
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(startOfWeek);
-      d.setDate(startOfWeek.getDate() + i);
-      const weekday = d.toLocaleDateString("fa-IR", { weekday: "long" });
-      const dayNumber = d.toLocaleDateString("fa-IR", { day: "numeric" });
-      const disabled = d.getDay() === 4 || d.getDay() === 5;
-
-
-      arr.push({
-        name: weekday,
-        date: dayNumber,
-        disabled,
-        iso: d.toISOString().slice(0, 10),
-      });
-    }
-    return arr;
-  };
-
-  const weekDays = getWeekDays();
-
-  useEffect(() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem("confirmedSelections") || "{}");
-      setConfirmedSelections(stored);
-    } catch (e) {
-      // ignore
-    }
-  }, []);
-
+useEffect(() => {
+  try {
+    const stored = JSON.parse(localStorage.getItem("confirmedSelections") );
+    setConfirmedSelections((prev) => ({
+      ...prev,     // نگه داشتن داده‌های قبلی
+      ...stored,   // اضافه کردن داده‌های جدید از localStorage
+    }));
+  } catch (e) {
+    // ignore
+  }
+}, []);
 
   const orders = weekDays
     .filter((d) => !d.disabled)

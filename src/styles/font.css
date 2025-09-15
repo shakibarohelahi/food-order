@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "MyFont";
+  src: url("/assets/fonts/Shabnam.woff") format("woff2"),
+    url("/assets/fonts/Shabnam.woff2") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MyFont";
+  src: url("/assets/fonts/Shabnam-bold.woff2") format("woff2"),
+    url("/assets/fonts/Shabnam-Bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+}

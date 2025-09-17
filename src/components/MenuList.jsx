@@ -3,37 +3,42 @@ import Skeleton from "./Skeleton";
 
 const MenuList = React.memo(
   ({ menus, selectedCategory, onSelectCategory, isLoadingCategories }) => {
-    // اگر منوها هنوز لود نشده‌اند، اسکلتون نمایش بده
-
-    const placeholderCount = 5; // تعداد اسکلتون‌های فرضی قبل از لود واقعی
+    const placeholderCount = 5;
 
     return (
-      <div className="flex gap-2 overflow-x-auto min-w-2 min-h-2 mb-4 scrollbar-hide justify-center">
+      <div className="flex gap-2 overflow-x-auto mb-4 scrollbar-hide justify-center">
         {isLoadingCategories && menus.length === 0
           ? Array.from({ length: placeholderCount }).map((_, index) => (
               <Skeleton
                 key={index}
                 width="100px"
                 height="40px"
-                className="rounded-[4px]"
+                className="rounded-md"
               />
             ))
-          : menus.map((menu) => (
-              <button
-                key={menu.id}
-                onClick={() => onSelectCategory(menu.id)}
-                className={`w-[100px] h-10 btn btn-sm md:btn-md transition ${
-                  selectedCategory === menu.id
-                    ? "btn-primary text-white"
-                    : "btn-outline/80"
-                }`}
-              >
-                {menu.name}
-              </button>
-            ))}
+          : menus.map((menu) => {
+          
+              const isSelected = String(selectedCategory) === String(menu.id);
+
+              return (
+                <button
+                  key={menu.id}
+                  onClick={() => onSelectCategory(String(menu.id))}
+                  className={`btn-lg  md:btn-md w-24 h-10 transition ${
+                    isSelected
+                      ? "bg-base-200 text-gray-900 font-bold shadow-md"
+                      : "btn-outline"
+                  }`}
+                  aria-pressed={isSelected} 
+                >
+                  {menu.name}
+                </button>
+              );
+            })}
       </div>
     );
   }
 );
 
 export default MenuList;
+

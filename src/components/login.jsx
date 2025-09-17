@@ -52,6 +52,7 @@ export default function Login() {
             className="input mt-2"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
+            autoFocus
           />
           {usernameError && (
             <p className="text-red-500 text-sm mt-1">{usernameError}</p>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import MenuList from "./MenuList";
 import FoodList from "./FoodList";
 import Footer from "./Footer";
@@ -20,15 +20,10 @@ export default function FoodMenu() {
   const [confirmedSelections, setConfirmedSelections] = useState({});
   const [isLoadingCategories, setIsLoadingCategories] = useState(false);
 
-  useEffect(() => {
-    setIsLoadingCategories(true);
-    fetch("http://localhost:3000/api/categories")
-      .then((res) => res.json())
-      .then((data) => setMenus(data.data || []))
-      .catch(() => setError("خطا در دریافت منوها"));
-    setIsLoadingCategories(false);
-  }, []);
+  const isFirstPendingRender = useRef(true);
+  const isFirstConfirmedRender = useRef(true);
 
+  // بارگذاری داده‌ها از localStorage فقط یک بار
   useEffect(() => {
     try {
       const storedPending = JSON.parse(
@@ -42,25 +37,54 @@ export default function FoodMenu() {
     } catch {}
   }, []);
 
+  // ذخیره pendingSelections فقط وقتی تغییر کنه، نه روی mount اولیه
   useEffect(() => {
+    if (isFirstPendingRender.current) {
+      isFirstPendingRender.current = false;
+      return;
+    }
     localStorage.setItem(
       "pendingSelections",
       JSON.stringify(pendingSelections)
     );
   }, [pendingSelections]);
 
+  // ذخیره confirmedSelections فقط وقتی تغییر کنه، نه روی mount اولیه
   useEffect(() => {
+    if (isFirstConfirmedRender.current) {
+      isFirstConfirmedRender.current = false;
+      return;
+    }
     localStorage.setItem(
       "confirmedSelections",
       JSON.stringify(confirmedSelections)
     );
   }, [confirmedSelections]);
 
+  // دریافت منوها
   useEffect(() => {
-    if (menus && menus.length > 0 && !selectedCategory) {
-      fetchFoods(menus[0].id);
-    }
-  }, [menus]);
+    const fetchCategories = async () => {
+      setIsLoadingCategories(true);
+      try {
+        const res = await fetch("http://localhost:3000/api/categories");
+        const data = await res.json();
+        const menusData = data.data || [];
+        setMenus(menusData);
+
+        if (menusData.length > 0) {
+          const firstId = String(menusData[0].id);
+          setSelectedCategory(firstId);
+          fetchFoods(firstId);
+        }
+      } catch {
+        setError("خطا در دریافت منوها");
+      } finally {
+        setIsLoadingCategories(false);
+      }
+    };
+
+    fetchCategories();
+  }, []);
 
   const fetchFoods = async (categoryId) => {
     try {
@@ -71,7 +95,7 @@ export default function FoodMenu() {
       );
       const data = await response.json();
       setFoods(data.data || []);
-      setSelectedCategory(menus.find((menu) => menu.id === categoryId));
+      setSelectedCategory(String(categoryId));
     } catch {
       setError("خطا در دریافت غذاها");
       setFoods([]);
@@ -90,8 +114,7 @@ export default function FoodMenu() {
 
     Object.keys(pendingSelections).forEach((iso) => {
       const wd = weekDays.find((w) => w.iso === iso);
-      if (!wd) return;
-      if (wd.disabled) return;
+      if (!wd || wd.disabled) return;
 
       newConfirmed[iso] = pendingSelections[iso];
       delete newPending[iso];
@@ -104,7 +127,6 @@ export default function FoodMenu() {
   };
 
   const hasPendingToSubmit = Object.keys(pendingSelections).length > 0;
-
   const selectedDayObj = weekDays.find((d) => d.name === selectedDay);
   const selectedIso = selectedDayObj ? selectedDayObj.iso : null;
 
@@ -112,18 +134,18 @@ export default function FoodMenu() {
     if (!selectedIso) return;
     if (confirmedSelections[selectedIso]) return;
 
-    setPendingSelections({ [selectedIso]: { id: item.id, name: item.name } });
+    setPendingSelections((prev) => ({
+      ...prev,
+      [selectedIso]: { id: item.id, name: item.name },
+    }));
   };
 
   return (
     <div className="bg-gray-100 min-h-screen flex flex-col" dir="rtl">
-      {/* Main Container */}
       <div className="w-full flex justify-center py-6">
         <div className="w-full max-w-5xl bg-white rounded-lg shadow-md p-4 md:p-8 flex flex-col gap-6">
-          {/* Header */}
           <Header />
 
-          {/* Week Days */}
           <div className="flex gap-2 overflow-x-auto py-2 scrollbar-hide justify-center mb-4">
             {weekDays.map((day) => (
               <button
@@ -159,14 +181,12 @@ export default function FoodMenu() {
             ))}
           </div>
 
-          {/* Error Alert */}
           {error && (
             <div className="alert alert-error mb-4">
               <span>{error}</span>
             </div>
           )}
 
-          {/* Menu List */}
           <MenuList
             menus={menus}
             isLoadingCategories={isLoadingCategories}
@@ -174,7 +194,6 @@ export default function FoodMenu() {
             onSelectCategory={handleSelectCategory}
           />
 
-          {/* Food List */}
           <FoodList
             foods={foods}
             loading={loading}
@@ -188,7 +207,6 @@ export default function FoodMenu() {
             onSelectCategory={handleSelectCategory}
           />
 
-          {/* Submit Button */}
           <div className="flex gap-2 justify-center mt-4">
             <button
               onClick={submitOrders}
@@ -199,10 +217,10 @@ export default function FoodMenu() {
             </button>
           </div>
 
-          {/* Footer */}
           <Footer />
         </div>
       </div>
     </div>
   );
 }
+

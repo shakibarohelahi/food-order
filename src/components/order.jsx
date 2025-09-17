@@ -1,31 +1,42 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { getWeekDays } from "../utils/general";   // 🔹 همینو اضافه کن
+import { getWeekDays } from "../utils/general";  
 
 export default function OrdersList() {
   const navigate = useNavigate();
   const [confirmedSelections, setConfirmedSelections] = useState({});
+  const isFirstRender = useRef(true);
 
-  const weekDays = getWeekDays();   // 🔹 دیگه تابع جدا ننویس
+  const weekDays = getWeekDays();  
 
-useEffect(() => {
-  try {
-    const stored = JSON.parse(localStorage.getItem("confirmedSelections") );
-    setConfirmedSelections((prev) => ({
-      ...prev,     // نگه داشتن داده‌های قبلی
-      ...stored,   // اضافه کردن داده‌های جدید از localStorage
-    }));
-  } catch (e) {
-    // ignore
-  }
-}, []);
+  // بارگذاری داده‌های قبلی از localStorage
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem("confirmedSelections") || "{}");
+      setConfirmedSelections((prev) => ({
+        ...prev,    
+        ...stored,   
+      }));
+    } catch (e) {
+      console.error("خطا در بارگذاری confirmedSelections", e);
+    }
+  }, []);
+
+  // اگر بخوای localStorage اینجا هم آپدیت بشه وقتی confirmedSelections تغییر کرد:
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return; // جلوگیری از overwrite روی mount اولیه
+    }
+    localStorage.setItem("confirmedSelections", JSON.stringify(confirmedSelections));
+  }, [confirmedSelections]);
 
   const orders = weekDays
     .filter((d) => !d.disabled)
     .map((d) => ({
       day: d.name,
       date: d.date,
-      food: confirmedSelections[d.iso] ? confirmedSelections[d.iso].name : "—",
+      food: confirmedSelections[d.iso]?.name || "-", // نمایش داده قبلی اگر وجود داشته باشد
     }));
 
   return (

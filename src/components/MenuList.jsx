@@ -6,7 +6,7 @@ const MenuList = React.memo(
     const placeholderCount = 5;
 
     return (
-      <div className="flex gap-2 overflow-x-auto mb-4 scrollbar-hide justify-center">
+      <div className="flex gap-2 overflow-x-auto mb-4 scrollbar-hide justify-center ">
         {isLoadingCategories && menus.length === 0
           ? Array.from({ length: placeholderCount }).map((_, index) => (
               <Skeleton
@@ -24,9 +24,9 @@ const MenuList = React.memo(
                 <button
                   key={menu.id}
                   onClick={() => onSelectCategory(String(menu.id))}
-                  className={`btn-lg  md:btn-md w-24 h-10 transition ${
+                  className={`btn-lg  md:btn-md text-[15px] w-24 h-10 transition bg-base-200 ${
                     isSelected
-                      ? "bg-base-200 text-gray-900 font-bold shadow-md"
+                      ? "bg-base-300 text-gray-900 font-bold shadow-md"
                       : "btn-outline"
                   }`}
                   aria-pressed={isSelected} 

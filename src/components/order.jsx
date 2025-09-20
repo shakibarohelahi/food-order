@@ -1,21 +1,26 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import { getWeekDays } from "../utils/general";  
+
+import { getWeekDays } from "../utils/general";
+import { useNavigate, useLocation } from "react-router-dom";
+
 
 export default function OrdersList() {
   const navigate = useNavigate();
   const [confirmedSelections, setConfirmedSelections] = useState({});
-  const isFirstRender = useRef(true);
+  const isFirstRender = useRef(true);   
+  const location = useLocation();
 
-  const weekDays = getWeekDays();  
+  const weekDays = getWeekDays();
 
   // بارگذاری داده‌های قبلی از localStorage
   useEffect(() => {
     try {
-      const stored = JSON.parse(localStorage.getItem("confirmedSelections") || "{}");
+      const stored = JSON.parse(
+        localStorage.getItem("confirmedSelections") || "{}"
+      );
       setConfirmedSelections((prev) => ({
-        ...prev,    
-        ...stored,   
+        ...prev,
+        ...stored,
       }));
     } catch (e) {
       console.error("خطا در بارگذاری confirmedSelections", e);
@@ -28,7 +33,10 @@ export default function OrdersList() {
       isFirstRender.current = false;
       return; // جلوگیری از overwrite روی mount اولیه
     }
-    localStorage.setItem("confirmedSelections", JSON.stringify(confirmedSelections));
+    localStorage.setItem(
+      "confirmedSelections",
+      JSON.stringify(confirmedSelections)
+    );
   }, [confirmedSelections]);
 
   const orders = weekDays
@@ -68,9 +76,22 @@ export default function OrdersList() {
         </div>
 
         <div className="flex justify-center">
-          <button onClick={() => navigate("/food-menu")} className="btn btn-primary">
-            منو غذا
-          </button>
+          <div className="fixed bottom-0 left-0 w-full flex justify-evenly border-t bg-base-100 py-3 z-50 text-2xl font-bold">
+            <button
+              onClick={() => navigate("/Order")}
+              className={`btn btn-ghost flex-1 md:flex-none md:w-44 py-3 text-xl ${
+                location.pathname === "/Order" ? "bg-base-300" : ""
+              }`}
+            >
+              لیست سفارشات
+            </button>
+            <button
+              onClick={() => navigate("/food-menu")}
+              className="btn btn-ghost flex-1 md:flex-none md:w-44 py-3 text-xl"
+            >
+              منو غذا
+            </button>
+          </div>
         </div>
       </div>
     </div>

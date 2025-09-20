@@ -44,12 +44,12 @@ export default function Login() {
         className="card w-96 bg-white shadow-xl p-6 space-y-4"
         onSubmit={handleSubmit}
       >
-        <div className="form-control font-medium">
+        <div className=" font-medium">
           <span className="label-text ">نام کاربری</span>
           <input
             type="text"
             placeholder="نام کاربری"
-            className="input mt-2"
+            className="input mt-2  focus:outline-none shadow-none"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             autoFocus
@@ -59,12 +59,12 @@ export default function Login() {
           )}
         </div>
 
-        <div className="form-control font-medium">
+        <div className=" font-medium">
           <span className="label-text">رمز عبور</span>
           <input
             type="password"
             placeholder="رمز عبور"
-            className="input mt-2"
+            className="input mt-2  focus:outline-none shadow-none"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />

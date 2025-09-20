@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import MenuList from "./MenuList";
 import FoodList from "./FoodList";
 import Footer from "./Footer";
-import Header from "./header";
+import Header from "./Header";
 import { getWeekDays } from "../utils/general";
 
 export default function FoodMenu() {
@@ -23,7 +23,6 @@ export default function FoodMenu() {
   const isFirstPendingRender = useRef(true);
   const isFirstConfirmedRender = useRef(true);
 
-  // بارگذاری داده‌ها از localStorage فقط یک بار
   useEffect(() => {
     try {
       const storedPending = JSON.parse(
@@ -37,7 +36,6 @@ export default function FoodMenu() {
     } catch {}
   }, []);
 
-  // ذخیره pendingSelections فقط وقتی تغییر کنه، نه روی mount اولیه
   useEffect(() => {
     if (isFirstPendingRender.current) {
       isFirstPendingRender.current = false;
@@ -49,7 +47,6 @@ export default function FoodMenu() {
     );
   }, [pendingSelections]);
 
-  // ذخیره confirmedSelections فقط وقتی تغییر کنه، نه روی mount اولیه
   useEffect(() => {
     if (isFirstConfirmedRender.current) {
       isFirstConfirmedRender.current = false;
@@ -61,7 +58,6 @@ export default function FoodMenu() {
     );
   }, [confirmedSelections]);
 
-  // دریافت منوها
   useEffect(() => {
     const fetchCategories = async () => {
       setIsLoadingCategories(true);
@@ -139,46 +135,52 @@ export default function FoodMenu() {
       [selectedIso]: { id: item.id, name: item.name },
     }));
   };
-
   return (
     <div className="bg-gray-100 min-h-screen flex flex-col" dir="rtl">
-      <div className="w-full flex justify-center py-6">
-        <div className="w-full max-w-5xl bg-white rounded-lg shadow-md p-4 md:p-8 flex flex-col gap-6">
+      <div className="w-full flex justify-center flex-1 overflow-y-auto">
+        <div className="w-full max-w-5xl bg-white rounded-lg shadow-md p-4 md:p-8 flex flex-col gap-6 min-h-0">
           <Header />
-
-          <div className="flex gap-2 overflow-x-auto py-2 scrollbar-hide justify-center mb-4">
-            {weekDays.map((day) => (
-              <button
-                key={day.iso}
-                disabled={day.disabled}
-                onClick={() => setSelectedDay(day.name)}
-                className={`flex flex-col items-center px-3 py-1.5 md:px-4 md:py-2 rounded-xl transition
-                  ${
-                    selectedDay === day.name
-                      ? "bg-primary text-white shadow-md"
-                      : "bg-primary-content"
-                  }
-                  ${
-                    day.disabled
-                      ? "opacity-50 cursor-not-allowed"
-                      : "hover:bg-base-300/80"
-                  }`}
-              >
-                <span className="text-sm md:text-base font-medium">
-                  {day.name}
-                </span>
-                <span
-                  className={`w-6 h-6 md:w-8 md:h-8 flex items-center justify-center mt-1 rounded-full text-xs md:text-sm font-semibold
-                    ${
-                      selectedDay === day.name
-                        ? "bg-white text-primary"
-                        : "bg-primary/20 text-primary"
-                    }`}
+          <img
+            src="/assets/food-logo.jpg"
+            alt="لوگو"
+            className="w-full h-[400px] object-cover rounded-none"
+          />
+          <div className="overflow-x-auto scrollbar-hide mb-4 px-2">
+            <div className="flex gap-2  justify-center ">
+              {weekDays.map((day) => (
+                <button
+                  key={day.iso}
+                  dir="rtl"
+                  disabled={day.disabled}
+                  onClick={() => setSelectedDay(day.name)}
+                  className={`min-w-[72px] flex-shrink-0 flex flex-col items-center px-3 py-1.5 rounded-xl transition
+          ${
+            selectedDay === day.name
+              ? "bg-primary text-white shadow-md"
+              : "bg-primary-content"
+          }
+          ${
+            day.disabled
+              ? "opacity-50 cursor-not-allowed"
+              : "hover:bg-base-300/80"
+          }`}
                 >
-                  {day.date}
-                </span>
-              </button>
-            ))}
+                  <span className="text-sm md:text-base font-medium">
+                    {day.name}
+                  </span>
+                  <span
+                    className={`w-6 h-6 md:w-8 md:h-8 flex items-center justify-center mt-1 rounded-full text-xs md:text-sm font-semibold
+            ${
+              selectedDay === day.name
+                ? "bg-white text-primary"
+                : "bg-primary/20 text-primary"
+            }`}
+                  >
+                    {day.date}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {error && (
@@ -207,10 +209,10 @@ export default function FoodMenu() {
             onSelectCategory={handleSelectCategory}
           />
 
-          <div className="flex gap-2 justify-center mt-4">
+          <div className="flex justify-center  mb-12">
             <button
               onClick={submitOrders}
-              className="btn btn-primary"
+              className="btn btn-primary w-full max-w-xs"
               disabled={!hasPendingToSubmit}
             >
               ثبت سفارش‌ها
@@ -223,4 +225,3 @@ export default function FoodMenu() {
     </div>
   );
 }
-

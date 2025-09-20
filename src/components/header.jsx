@@ -1,17 +1,19 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Header() {
-  return (
-    <header className="relative w-full flex flex-col">
-      <div className="absolute top-0 left-0 w-full bg-red-500 text-white p-4 text-center text-2xl font-bold">
-        به سامانه سفارش غذا خوش آمدید!
-      </div>
+  const navigate = useNavigate();
 
-      <img
-        src="/assets/food-logo.jpg"
-        alt="لوگو"
-        className="w-full h-[400px] object-cover rounded-none"
-      />
+  return (
+    <header className="fixed top-0 left-0 w-full bg-red-500 text-white p-4 text-center text-lg font-bold z-50 flex items-center justify-center md:text-2xl">
+      <span>به سامانه سفارش غذا خوش آمدید!</span>
+
+      <button
+        onClick={() => navigate("/login")}
+        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white text-red-500 font-medium px-4 py-2 rounded-lg shadow hover:bg-gray-300 "
+      >
+        خروج
+      </button>
     </header>
   );
 }

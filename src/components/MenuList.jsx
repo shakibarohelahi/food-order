@@ -17,7 +17,6 @@ const MenuList = React.memo(
               />
             ))
           : menus.map((menu) => {
-          
               const isSelected = String(selectedCategory) === String(menu.id);
 
               return (
@@ -29,7 +28,7 @@ const MenuList = React.memo(
                       ? "bg-base-300 text-gray-900 font-bold shadow-md"
                       : "btn-outline"
                   }`}
-                  aria-pressed={isSelected} 
+                  aria-pressed={isSelected}
                 >
                   {menu.name}
                 </button>
@@ -41,4 +40,3 @@ const MenuList = React.memo(
 );
 
 export default MenuList;
-

@@ -1,18 +1,15 @@
 import React, { useEffect, useState, useRef } from "react";
-
 import { getWeekDays } from "../utils/general";
 import { useNavigate, useLocation } from "react-router-dom";
-
 
 export default function OrdersList() {
   const navigate = useNavigate();
   const [confirmedSelections, setConfirmedSelections] = useState({});
-  const isFirstRender = useRef(true);   
+  const isFirstRender = useRef(true);
   const location = useLocation();
 
   const weekDays = getWeekDays();
 
-  // بارگذاری داده‌های قبلی از localStorage
   useEffect(() => {
     try {
       const stored = JSON.parse(
@@ -27,11 +24,10 @@ export default function OrdersList() {
     }
   }, []);
 
-  // اگر بخوای localStorage اینجا هم آپدیت بشه وقتی confirmedSelections تغییر کرد:
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
-      return; // جلوگیری از overwrite روی mount اولیه
+      return;
     }
     localStorage.setItem(
       "confirmedSelections",
@@ -41,11 +37,17 @@ export default function OrdersList() {
 
   const orders = weekDays
     .filter((d) => !d.disabled)
-    .map((d) => ({
-      day: d.name,
-      date: d.date,
-      food: confirmedSelections[d.iso]?.name || "-", // نمایش داده قبلی اگر وجود داشته باشد
-    }));
+    .map((d) => {
+      const dateObj = new Date(d.iso);
+      const dayNumber = dateObj.toLocaleDateString("fa-IR", { day: "numeric" });
+      const monthName = dateObj.toLocaleDateString("fa-IR", { month: "long" });
+
+      return {
+        day: d.name,
+        date: `${dayNumber} ${monthName}`,
+        food: confirmedSelections[d.iso]?.name || "-",
+      };
+    });
 
   return (
     <div

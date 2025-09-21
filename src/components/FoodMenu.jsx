@@ -4,8 +4,10 @@ import FoodList from "./FoodList";
 import Footer from "./Footer";
 import Header from "./Header";
 import { getWeekDays } from "../utils/general";
+import { useLocation } from "react-router-dom";
 
 export default function FoodMenu() {
+  const location = useLocation();
   const [menus, setMenus] = useState([]);
   const [foods, setFoods] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -19,9 +21,17 @@ export default function FoodMenu() {
   const [pendingSelections, setPendingSelections] = useState({});
   const [confirmedSelections, setConfirmedSelections] = useState({});
   const [isLoadingCategories, setIsLoadingCategories] = useState(false);
-
   const isFirstPendingRender = useRef(true);
   const isFirstConfirmedRender = useRef(true);
+
+  useEffect(() => {
+    setMenus([]);
+    setFoods([]);
+    setSelectedCategory(null);
+    setPendingSelections({});
+    setConfirmedSelections({});
+    setSelectedDay(weekDays.find((d) => d.isToday)?.name || weekDays[0].name);
+  }, [location.key]);
 
   useEffect(() => {
     try {
@@ -135,6 +145,7 @@ export default function FoodMenu() {
       [selectedIso]: { id: item.id, name: item.name },
     }));
   };
+
   return (
     <div className="bg-gray-100 min-h-screen flex flex-col" dir="rtl">
       <div className="w-full flex justify-center flex-1 overflow-y-auto">
@@ -146,7 +157,7 @@ export default function FoodMenu() {
             className="w-full h-[400px] object-cover rounded-none"
           />
           <div className="overflow-x-auto scrollbar-hide mb-4 px-2">
-            <div className="flex gap-2  justify-center ">
+            <div className="flex gap-2 justify-center min-w-max md:items-center">
               {weekDays.map((day) => (
                 <button
                   key={day.iso}
@@ -209,7 +220,7 @@ export default function FoodMenu() {
             onSelectCategory={handleSelectCategory}
           />
 
-          <div className="flex justify-center  mb-12">
+          <div className="flex justify-center mb-12">
             <button
               onClick={submitOrders}
               className="btn btn-primary w-full max-w-xs"

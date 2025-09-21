@@ -30,6 +30,7 @@ function App() {
 
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<Login />} />
       <Route path="/food-menu" element={<FoodMenu />} />
       <Route path="/Order" element={<OrdersList />} />

@@ -11,6 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+
+.env
+.env.*.local
+
+# Database files (SQLite)
+*.db
+*.sqlite
+*.sqlite3
  
 
 # Editor directories and files
